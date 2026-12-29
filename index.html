@@ -942,6 +942,21 @@ body { background:var(--bg); color:var(--cream); }
   .item.has-cover .cap span { font-size:12px; }
 }
 @media(prefers-reduced-motion:reduce) { .item.has-cover .cover-piece { transition:none; } }
+
+/* Rodapé — wordmark inteiro e leitura compacta em telas estreitas. */
+footer .in { container-type:inline-size; }
+footer .wordmark { margin-top:clamp(35px,5vw,70px); font-size:clamp(24px,10.5vw,220px); font-size:clamp(24px,12cqw,228px); line-height:1.08; letter-spacing:-.025em; overflow:visible; white-space:nowrap; text-align:center; }
+footer .copy { align-items:center; flex-wrap:nowrap; gap:10px; margin-top:14px; }
+footer .copy span { white-space:nowrap; }
+@media(max-width:960px) {
+  footer { padding-block:38px 22px; }
+  footer .fcols { grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:12px; row-gap:24px; }
+  footer .fcols > div:first-child { grid-column:1 / -1; }
+  footer .fcols p { margin:0; max-width:100%; line-height:1.5; font-size:14px; }
+  footer .fcols h4 { margin-bottom:9px; font-size:10px; letter-spacing:.055em; }
+  footer .fcols a { font-size:14px; line-height:1.8; }
+  footer .copy { font-size:11px; }
+}
 </style>
 
 <nav class="nav" aria-label="Principal">
@@ -1052,7 +1067,7 @@ body { background:var(--bg); color:var(--cream); }
         <div><h4>Contato</h4><a href="https://wa.me/5585991297553?text=Ol%C3%A1%2C%20Cristiano!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
       <div class="wordmark" aria-hidden="true">Cristiano Lima</div>
-      <div class="copy"><span>© 2026 Cristiano Lima. Todos os direitos reservados.</span><span>Brasil</span></div>
+      <div class="copy"><span>© 2026 Cristiano Lima</span><span>Brasil</span></div>
     </div>
   </footer>
 </div>
