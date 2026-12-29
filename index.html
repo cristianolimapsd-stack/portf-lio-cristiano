@@ -114,7 +114,7 @@ h1, h2, h3, p { margin: 0; }
 .clients .title { color: var(--ink); }
 .clients .sub { color: #6b6b70; opacity: 1; margin-top: 18px; }
 .logos { margin-top: 90px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.ltrack { display: flex; width: max-content; gap: 90px; animation: slide 30s linear infinite; padding-right: 90px; }
+.ltrack { display: flex; width: max-content; gap: 90px; animation: slide var(--logo-duration, 18s) linear infinite; padding-right: 90px; }
 .ltrack span { font-weight: 800; letter-spacing: -.05em; font-size: clamp(34px, 4.4vw, 68px); color: #0b0b0d; white-space: nowrap; }
 @keyframes slide { to { transform: translateX(-50%); } }
 .clients .note { margin-top: 56px; font-size: clamp(18px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
@@ -627,7 +627,9 @@ html { scroll-padding-top: 76px; }
 }
 .more { width:auto; margin:42px auto 78px; padding:14px 27px; border:1px solid #3a3b43; border-radius:99px; font-size:15px; letter-spacing:-.015em; line-height:1.4; text-transform:none; min-height:48px; }
 .more:hover { color:var(--red); border-color:var(--red); }
-.ltrack:hover, .logos:focus-within .ltrack, .logos.is-paused .ltrack { animation-play-state:paused; }
+.logos.is-paused .ltrack { animation-play-state:paused; }
+@media (hover:hover) and (pointer:fine) { .ltrack:hover { animation-play-state:paused; } }
+@media (max-width: 760px) { .ltrack { --logo-duration: 16s; gap:54px; padding-right:54px; } }
 .logo-pause { margin-top:18px; border:1px solid #b7b7b9; background:transparent; color:var(--ink); font:600 12px var(--font); padding:12px 18px; border-radius:99px; cursor:pointer; min-height:44px; }
 .logo-pause:hover { border-color:var(--ink); }
 .sbtn { min-height:64px; }
@@ -668,9 +670,11 @@ html { scroll-padding-top: 76px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .tr:nth-child(n), .d-strip.rv .m { opacity:1; transform:none; clip-path:none; }
-  .logos { -webkit-mask-image:none; mask-image:none; }
-  .ltrack { width:auto; flex-wrap:wrap; justify-content:center; gap:24px; padding-right:0; transform:none; animation:none; }
-  .ltrack span:nth-child(n+9),.logo-pause { display:none; }
+  .logos:not(.is-playing) { -webkit-mask-image:none; mask-image:none; }
+  .logos:not(.is-playing) .ltrack { width:auto; flex-wrap:wrap; justify-content:center; gap:24px; padding-right:0; transform:none; animation:none; }
+  .logos:not(.is-playing) .ltrack span:nth-child(n+9) { display:none; }
+  .logos.is-playing .ltrack { animation:slide var(--logo-duration, 18s) linear infinite; }
+  .logos.is-playing.is-paused .ltrack { animation-play-state:paused; }
 }
 
 /* Variação off-white — editorial claro, mesmas composições e mídia original. */
@@ -1390,7 +1394,8 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("menu-open")){toggleMenu(false);menu.focus();}});
   var logoList=document.querySelector(".logos"), pause=document.querySelector(".logo-pause");
   logoList.querySelector(".ltrack").setAttribute("aria-hidden","true");
-  pause.addEventListener("click",function(){var paused=logoList.classList.toggle("is-paused");pause.setAttribute("aria-pressed",String(paused));pause.textContent=paused?"Retomar movimento":"Pausar movimento";});
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { logoList.classList.add("is-paused"); pause.setAttribute("aria-pressed","true"); pause.textContent="Ativar movimento"; }
+  pause.addEventListener("click",function(){var paused=logoList.classList.toggle("is-paused");if(!paused)logoList.classList.add("is-playing");pause.setAttribute("aria-pressed",String(paused));pause.textContent=paused?"Retomar movimento":"Pausar movimento";});
   pg.addEventListener("click",function(e){var a=e.target.closest("a.item");if(a)window.__refineProjectTrigger=a;});
   detail.addEventListener("keydown",function(e){if(e.target.matches(".d-strip .m img")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click();}});
   document.addEventListener("keydown",function(e){
