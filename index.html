@@ -901,6 +901,47 @@ body { background:var(--bg); color:var(--cream); }
 @media(prefers-reduced-motion:reduce) {
   .tr:nth-child(n),.tr p { opacity:1; transform:none; }
 }
+
+/* Capas editoriais: composições com as peças originais, sem sobrepor as legendas. */
+.pgrid,.prow { gap:clamp(12px,1.5vw,22px); }
+.prow { height:clamp(310px,28vw,530px); }
+.item.has-cover { display:flex; flex-direction:column; border:0; border-radius:0; background:transparent; overflow:visible; text-decoration:none; }
+.item.has-cover .cover-art { flex:1 1 0; position:relative; min-height:0; width:100%; isolation:isolate; overflow:hidden; border-radius:9px; background:radial-gradient(ellipse at 72% 28%,var(--cover-b),var(--cover-a) 80%); }
+.item.has-cover .cover-piece { position:absolute; display:flex; align-items:center; justify-content:center; margin:0; transition:transform .55s var(--ease-refine); }
+.item.has-cover .cover-piece img { position:relative; inset:auto; display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; border-radius:2px; box-shadow:0 12px 34px rgba(0,0,0,.29),0 1px 4px rgba(0,0,0,.22); transform:none; }
+.item.has-cover .cover-primary { left:8%; top:7%; width:52%; height:85%; z-index:2; transform:rotate(-5deg); }
+.item.has-cover .cover-secondary { right:7%; top:16%; width:45%; height:75%; z-index:1; transform:rotate(7deg); }
+.item.has-cover .cover-editorial .cover-primary { left:5%; top:9%; width:76%; height:81%; transform:rotate(-4deg); }
+.item.has-cover .cover-editorial .cover-secondary { right:5%; top:25%; width:32%; height:64%; z-index:3; transform:rotate(5deg); }
+.item.has-cover .cover-book .cover-primary { left:5%; top:10%; width:57%; height:81%; transform:rotate(-4deg); }
+.item.has-cover .cover-book .cover-secondary { right:6%; top:20%; width:43%; height:68%; transform:rotate(5deg); }
+.item.has-cover .cover-screen .cover-primary { left:6%; top:8%; width:83%; height:76%; transform:rotate(-3deg); }
+.item.has-cover .cover-screen .cover-secondary { right:5%; top:35%; width:65%; height:57%; z-index:3; transform:rotate(4deg); }
+.item.has-cover .cover-screen .cover-piece img { border:clamp(2px,.35vw,5px) solid #27272a; border-radius:7px; box-shadow:0 12px 30px rgba(10,8,15,.32); }
+.item.has-cover .cover-product .cover-primary { left:8%; top:6%; width:59%; height:87%; transform:rotate(0); }
+.item.has-cover .cover-product .cover-secondary { right:5%; top:19%; width:38%; height:70%; transform:rotate(8deg); z-index:3; }
+.item.has-cover .cover-duo .cover-primary { left:6%; top:8%; width:47%; height:84%; transform:rotate(-3deg); }
+.item.has-cover .cover-duo .cover-secondary { right:6%; top:8%; width:47%; height:84%; transform:rotate(3deg); z-index:2; }
+.item.has-cover .cap { position:relative; inset:auto; flex:0 0 auto; padding:14px 36px 12px 1px; text-align:left; background:none; opacity:1; transform:none; min-height:76px; }
+.item.has-cover .cap b { color:var(--cream); font-weight:700; font-size:clamp(19px,1.55vw,29px); line-height:1.16; letter-spacing:-.05em; }
+.item.has-cover .cap span { display:block; color:var(--muted); font-size:12px; line-height:1.45; margin-top:5px; opacity:1; }
+.item.has-cover .cap::after { color:var(--red); right:3px; top:17px; bottom:auto; width:20px; height:20px; }
+.item.has-cover:focus-visible { outline-offset:4px; }
+@media (hover:hover) and (pointer:fine) {
+  .item.has-cover:hover .cover-primary { transform:translate(-2%, -2%) rotate(-2deg) scale(1.025); }
+  .item.has-cover:hover .cover-secondary { transform:translate(3%, 1%) rotate(3deg) scale(1.025); }
+  .item.has-cover:hover .cover-piece img { transform:none; }
+}
+@media(max-width:960px) {
+  .pgrid,.prow { gap:16px; }
+  .prow { height:auto; }
+  .item.has-cover,.prow .item.has-cover:hover { height:auto; max-height:none; flex:none; }
+  .item.has-cover .cover-art { flex:none; aspect-ratio:1.37; max-height:440px; }
+  .item.has-cover .cap { padding:13px 35px 8px 0; min-height:62px; }
+  .item.has-cover .cap b { font-size:21px; }
+  .item.has-cover .cap span { font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) { .item.has-cover .cover-piece { transition:none; } }
 </style>
 
 <nav class="nav" aria-label="Principal">
@@ -1094,6 +1135,16 @@ var works = [
   { name: "Nutriblue", cat: "Social media", tags: ["Social media"], img: "assets/nutriblue/a-01.webp", bg: "#12307a" },
   { name: "Gás Verde e Urca", cat: "Social media", tags: ["Social media"], img: "assets/gas-verde/a-01.webp", bg: "#1d4d2b" }
 ];
+var coverDesign = {"Bienal do Livro":{"format":"poster","primary":"assets/bienal/post-25.webp","secondary":"assets/bienal/hq-1.webp","a":"#342789","b":"#ad227f"},"Georgia Carion":{"format":"editorial","primary":"assets/georgia/cover.jpg","secondary":"assets/georgia/post-1.jpg","a":"#3a332d","b":"#bba68b"},"RoadFlow":{"format":"screen","primary":"assets/roadflow/03.jpg","secondary":"assets/roadflow/04.jpg","a":"#3d2768","b":"#ba7de0"},"Roxy":{"format":"poster","primary":"assets/roxy/1.webp","secondary":"assets/roxy/3.webp","a":"#1b0c15","b":"#a22c39"},"Dinheiro Nosso":{"format":"book","primary":"assets/dinheiro-nosso/criativo-01.jpg","secondary":"assets/dinheiro-nosso/criativo-02.jpg","a":"#183d31","b":"#9c9873"},"Meu Ritmo":{"format":"screen","primary":"assets/meu-ritmo/01.webp","secondary":"assets/meu-ritmo/04.webp","a":"#142d22","b":"#9bc24a"},"Justa Saúde":{"format":"poster","primary":"assets/justa/c1.webp","secondary":"assets/justa/a1.webp","a":"#155c4a","b":"#a1d5b4"},"GL Events":{"format":"poster","primary":"assets/gl/prop-1.webp","secondary":"assets/gl/capa-1.webp","a":"#241d24","b":"#b63c3e"},"Nutriblue":{"format":"product","primary":"assets/nutriblue/e-03.webp","secondary":"assets/nutriblue/e-01.webp","a":"#084280","b":"#a9d5e8"},"Gás Verde e Urca":{"format":"duo","primary":"assets/urca-energia/a-01.jpg","secondary":"assets/gas-verde/a-01.webp","a":"#145b56","b":"#8cb763"}};
+function projectCover(w, eager) {
+  var v = coverDesign[w.name], load = eager ? "eager" : "lazy";
+  if (!v) return '<div class="cover-art"><img src="' + esc(w.img) + '" alt="" loading="' + load + '"></div>';
+  function frame(path, kind) {
+    return '<div class="cover-piece ' + kind + '"><img src="' + esc(path) + '" alt="" loading="' + load + '" decoding="async"></div>';
+  }
+  return '<div class="cover-art cover-' + v.format + '" style="--cover-a:' + v.a + ';--cover-b:' + v.b + '" aria-hidden="true">' +
+    frame(v.secondary, "cover-secondary") + frame(v.primary, "cover-primary") + '</div>';
+}
 var pg = document.getElementById("pgrid"), fl = document.getElementById("filters"), moreBtn = document.getElementById("more");
 var FEATURED = 6, activeTag = "Todos", showAll = false;
 ["Todos", "Social media", "Landing page", "Plataformas", "Brandbook"].forEach(function (t) {
@@ -1110,10 +1161,9 @@ function renderGrid() {
   for (var r = 0; r < shown.length; r += 3) {
     var row = document.createElement("div"); row.className = "prow";
     shown.slice(r, r + 3).forEach(function (w, k) {
-      var a = document.createElement("a"); a.className = "item"; a.href = "#p-" + slug(w.name); a.style.backgroundColor = w.bg;
-      a.innerHTML = '<span class="idx">' + String(r + k + 1).padStart(2, "0") + "</span>" +
-        (w.img ? '<img src="' + w.img + '" alt="" loading="' + (r === 0 ? "eager" : "lazy") + '" decoding="async">' : '<span class="empty-note">Em breve</span>') +
-        '<div class="cap"><b>' + w.name + "</b><span>" + w.cat + "</span></div>";
+      var a = document.createElement("a"); a.className = "item has-cover"; a.href = "#p-" + slug(w.name);
+      a.setAttribute("aria-label", "Ver projeto: " + w.name + " — " + w.cat);
+      a.innerHTML = projectCover(w, r === 0) + '<div class="cap"><b>' + esc(w.name) + '</b><span>' + esc(w.cat) + '</span></div>';
       row.appendChild(a);
     });
     while (row.children.length < 3) { var g = document.createElement("span"); g.className = "item ghost"; row.appendChild(g); }
