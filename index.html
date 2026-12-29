@@ -877,8 +877,8 @@ body { background:var(--bg); color:var(--cream); }
       <div class="label">Contato</div>
       <h2 class="title">Vamos <em>conversar</em> sobre o seu projeto?</h2>
       <p class="d">Toda demanda começa com uma conversa, sem compromisso. Me conte o que você precisa.</p>
-      <a class="cta" href="https://wa.me/5585986352049?text=Ol%C3%A1%2C%20Cristiano!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar no WhatsApp →</a>
-      <p class="d" style="margin-top:22px">WhatsApp (85) 98635-2049 · <a href="https://www.instagram.com/cristianoolima_/" target="_blank" rel="noopener">Instagram @cristianoolima_</a></p>
+      <a class="cta" href="https://wa.me/5585991297553?text=Ol%C3%A1%2C%20Cristiano!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar no WhatsApp →</a>
+      <p class="d" style="margin-top:22px"><a href="https://www.instagram.com/cristianoolima_/" target="_blank" rel="noopener">Instagram @cristianoolima_</a></p>
     </div>
   </section>
 
@@ -888,7 +888,7 @@ body { background:var(--bg); color:var(--cream); }
         <div><p>Designer gráfico. Sites, plataformas, social media e identidade visual.</p></div>
         <div><h4>Navegação</h4><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></div>
         <div><h4>Social</h4><a href="https://www.instagram.com/cristianoolima_/" target="_blank" rel="noopener">Instagram</a></div>
-        <div><h4>Contato</h4><a href="https://wa.me/5585986352049?text=Ol%C3%A1%2C%20Cristiano!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">(85) 98635-2049</a></div>
+        <div><h4>Contato</h4><a href="https://wa.me/5585991297553?text=Ol%C3%A1%2C%20Cristiano!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
       <div class="wordmark" aria-hidden="true">Cristiano Lima</div>
       <div class="copy"><span>© 2026 Cristiano Lima. Todos os direitos reservados.</span><span>Brasil</span></div>
@@ -1210,7 +1210,7 @@ function renderDetail(i) {
     (d.tools ? "<div><dt>Ferramentas</dt><dd>" + esc(d.tools) + "</dd></div>" : "") + "</dl>" +
     '<div class="d-sum"><div class="label">Sobre o projeto</div><p>' + esc(d.summary || "A descrição deste projeto entra aqui: o desafio, o que foi feito e o resultado.") + "</p></div>" +
     (d.sections ? sectionsHtml(overview(d, w.name).concat(d.sections), w.name) : "") + '<div class="d-gal"' + (d.sections ? " hidden" : "") + '>' + imgs.map(function (s) { return s ? '<figure><img src="' + esc(s) + '" alt="' + esc(w.name) + '" loading="lazy"></figure>' : '<figure><span class="empty-note">Imagem em breve</span></figure>'; }).join("") + "</div>" +
-    (function () { var msg = "Olá, Cristiano! Vi o projeto " + w.name + " no seu portfólio e quero conversar sobre algo parecido."; return '<section class="d-cta"><div class="label">Próximo passo</div><h2>Quer algo <span class="ol">assim</span> para a sua marca?</h2><a class="cta-b" href="https://wa.me/5585986352049?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><i>→</i></a><p class="cta-i">WhatsApp (85) 98635-2049</p></section>'; })() + '<a class="d-next" href="#p-' + slug(nx.name) + '"><small>Próximo projeto</small><b>' + esc(nx.name) + " →</b></a></div>";
+    (function () { var msg = "Olá, Cristiano! Vi o projeto " + w.name + " no seu portfólio e quero conversar sobre algo parecido."; return '<section class="d-cta"><div class="label">Próximo passo</div><h2>Quer algo <span class="ol">assim</span> para a sua marca?</h2><a class="cta-b" href="https://wa.me/5585991297553?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><i>→</i></a></section>'; })() + '<a class="d-next" href="#p-' + slug(nx.name) + '"><small>Próximo projeto</small><b>' + esc(nx.name) + " →</b></a></div>";
 }
 function route() {
   var h = location.hash, open = false;
