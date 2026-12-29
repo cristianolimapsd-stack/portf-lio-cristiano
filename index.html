@@ -747,6 +747,40 @@ body { background:var(--bg); color:var(--cream); }
 @media (hover:hover) {
   .d-strip .m:hover { box-shadow:0 28px 65px rgba(51,40,28,.24),0 0 0 2px var(--red); }
 }
+
+/* Ajuste mobile: ritmo editorial e ícones de verdade, sem emoji do iOS. */
+.h-action { white-space:nowrap; }
+.h-action .h-arrow { display:block; flex:0 0 auto; color:var(--red); width:16px; height:16px; transition:transform .3s var(--ease-refine); }
+.h-action:hover .h-arrow,.h-action:focus-visible .h-arrow { transform:translate(2px,-2px); }
+.item .cap::after {
+  content:""; width:17px; height:17px; display:block; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M8 5h11v11' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19 19 5M8 5h11v11' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media (max-width:560px) {
+  .hero { height:92svh; min-height:535px; }
+  .hero .in { padding-inline:max(16px,env(safe-area-inset-left,0px)); }
+  .h-tl { top:90px; left:max(16px,env(safe-area-inset-left,0px)); max-width:none; width:55%; }
+  .h-tag { font-size:11px; max-width:185px; line-height:1.45; }
+  .h-name { margin-top:18px; font-size:clamp(29px,8.7vw,45px); line-height:.98; }
+  .h-tr { top:149px; right:max(16px,env(safe-area-inset-right,0px)); max-width:41%; }
+  .h-tr ul { font-size:clamp(16px,4.65vw,23px); line-height:1.12; }
+  .h-action { gap:10px; margin-top:16px; font-size:clamp(12px,3.3vw,14px); min-height:44px; padding:9px 0; }
+  .h-action .h-arrow { width:14px; height:14px; }
+  .h-head { left:max(16px,env(safe-area-inset-left,0px)); right:max(16px,env(safe-area-inset-right,0px)); bottom:clamp(28px,5.5svh,44px); font-size:clamp(29px,12.5vw,70px); line-height:.94; letter-spacing:-.06em; }
+  .h-head .ln { white-space:nowrap; padding-bottom:.045em; overflow:hidden; }
+  .h-head .ln > span { white-space:nowrap; }
+  .h-head .l1 > span { display:inline-flex; align-items:center; gap:.12em; }
+  .h-head .l1 svg { display:block; flex:0 0 .39em; width:.39em; height:.39em; margin:0; vertical-align:initial; }
+  .h-head .l2 > span { padding-bottom:.02em; }
+}
+@media (max-width:360px) {
+  .h-tl { top:87px; }
+  .h-name { font-size:clamp(27px,8.6vw,31px); }
+  .h-tr { top:144px; }
+  .h-tr ul { font-size:16px; }
+  .h-head { font-size:12.1vw; }
+}
 </style>
 
 <nav class="nav" aria-label="Principal">
@@ -771,7 +805,7 @@ body { background:var(--bg); color:var(--cream); }
     <div class="h-tr">
       <small>2026</small>
       <ul><li>Sites</li><li>Plataformas</li><li>Social Media</li><li>Brandbook</li></ul>
-      <a class="h-action" href="#projetos">Ver projetos <span aria-hidden="true">↗</span></a>
+      <a class="h-action" href="#projetos">Ver projetos <svg class="h-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <h1 class="h-head">
       <span class="ln l1"><span>O trabalho<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 0h12v34L78 12l8 8-22 22h34v12H64l22 22-8 8-22-22v34H44V66L22 88l-8-8 22-22H2V46h34L14 24l8-8 22 22z"/></svg></span></span>
