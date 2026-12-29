@@ -520,8 +520,7 @@ footer { padding-block: 70px 28px; border-top: 1px solid var(--line); }
 .d-cta::before { content: ""; position: absolute; left: 50%; top: 55%; width: min(900px, 120%); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, color-mix(in srgb, var(--red) 22%, transparent), transparent 62%); pointer-events: none; }
 .d-cta > * { position: relative; }
 .d-cta h2 { margin: 18px auto 38px; max-width: 13ch; font-size: clamp(44px, 8vw, 132px); line-height: .94; letter-spacing: -.055em; text-wrap: balance; }
-.d-cta .ol { color: transparent; -webkit-text-stroke: 2px var(--red); transition: color .5s; }
-.d-cta:hover .ol { color: var(--red); }
+.d-cta .ol { color: var(--red); -webkit-text-stroke: 0; }
 .cta-b { display: inline-flex; align-items: center; gap: 18px; padding: 22px 38px; border-radius: 99px; background: var(--red); color: var(--bg); font-weight: 700; font-size: clamp(16px, 1.6vw, 20px); transition: transform .4s cubic-bezier(.3,1.6,.5,1), box-shadow .4s; }
 .cta-b i { font-style: normal; display: inline-block; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
 .cta-b:hover { transform: scale(1.06) rotate(-1.5deg); box-shadow: 0 0 60px color-mix(in srgb, var(--red) 55%, transparent); }
@@ -748,7 +747,7 @@ body { background:var(--bg); color:var(--cream); }
 .d-strip .tg,.d-strip .m.long::after { color:#fff; }
 .lb { background:rgba(20,19,17,.95); color:#fff; color-scheme:dark; }
 .lb button { color:#fff; border-color:rgba(255,255,255,.5); }
-.d-cta .ol { -webkit-text-stroke:2px var(--red); }
+.d-cta .ol { color: var(--red); -webkit-text-stroke: 0; }
 @media (hover:hover) {
   .d-strip .m:hover { box-shadow:0 28px 65px rgba(51,40,28,.24),0 0 0 2px var(--red); }
 }
